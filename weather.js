@@ -45,3 +45,11 @@ async function checkWeather(city) {
 searchBtn.addEventListener('click', ()=> {
     checkWeather(searchBox.value);
 })
+
+searchBox.addEventListener("keypress", (event) => {
+  if (event.key === "Enter" || event.keyCode === 13) {
+    event.preventDefault();
+    searchBtn.click();
+    checkWeather(searchBox.value);
+  }
+});
